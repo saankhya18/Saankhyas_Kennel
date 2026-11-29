@@ -1,72 +1,64 @@
+
 ---
 title: "Projects"
-description: "Things I've built — systems, tools, and experiments."
+description: "Systems, internals, and experiments."
 ---
 
 # Projects
 
-A running log of things I've built. Mostly systems programming, security tools, and infrastructure.
+Mostly systems programming, computer architecture and security.
 
 ---
 
 ## Mocker {#mocker}
 
-**Custom CPU emulator & low-level runtime — C++**
+An RV32I emulator and experimental kernel with a two pass
+assembler, multi hart execution, U/M privilege modes, CSRs,
+trap handling, timer interrupts, protected address spaces,
+round robin scheduling, and message queue IPC.
 
-Building a custom CPU emulation and low-level runtime environment with registers, memory management, stack operations, and a fetch-decode-execute pipeline. Designing a modular RISC-style instruction set with branching and control flow. Exploring runtime isolation and lightweight sandboxing inspired by container systems like Docker.
-
-`C++` `systems` `emulation` `RISC`
-
----
-
-## RadFS — AIEP {#radfs}
-
-**FUSE-based userspace filesystem — Go/C**
-
-Collaborated on a FUSE-based userspace file system implementing core VFS operations. Implemented adaptive radix tree indexing for efficient path resolution. Applied prefix compression to reduce memory overhead and improve storage efficiency.
-
-`FUSE` `filesystems` `radix-tree` `systems`
+`C++` `RISC-V` `kernel` `emulation`
 
 ---
 
-## Frame — Creative Intelligence Platform {#frame}
+## RadFS {#radfs}
 
-**Founding Team · Developer**
+A FUSE-based userspace filesystem developed under AIEP.
+Implements core VFS operations, metadata management,
+adaptive radix tree indexing, and prefix compression
+for memory efficient pathname resolution.
 
-Building a node-based workflow editor for media generation and processing pipelines. Developed orchestration systems connecting editor workflows, asset processing, and generation services. Contributed to deployment automation and cloud infrastructure setup.
-
-`infrastructure` `orchestration` `cloud` `founding-team`
-
----
-
-## Algorithm Optimization Project
-
-Implemented A\* search and Q-learning algorithms for pathfinding and decision-making tasks. Evaluated heuristic performance and analyzed time–space trade-offs across different approaches.
-
-`algorithms` `A*` `Q-learning` `ML`
+`Go` `FUSE` `VFS` `ART`
 
 ---
 
-## How I Met Your Password
+## Herd {#herd}
 
-**Personal Security Dashboard — Flask + JavaScript**
+A distributed GPU aware job scheduler with separate client,
+daemon, scheduler and protocol components. Uses gRPC for
+inter-node communication, resource discovery and workload
+scheduling across heterogeneous compute nodes.
 
-A lightweight security dashboard for password breach checks, OSINT lookups, and local port scanning. Integrated the Have I Been Pwned API for compromised password detection. Designed to run entirely locally — no cloud dependencies, no external data storage.
-
-`python` `flask` `security` `OSINT` `HIBP`
-
----
-
-## Metro Companion
-
-FastAPI backend with route computation logic using graph algorithms.
-
-`python` `fastapi` `graphs`
+`Go` `gRPC` `GPU` `distributed-systems`
 
 ---
 
-## Farmer Advisory System
+## Deuce {#deuce}
 
-Weather API integration with image-based disease detection.
+An experimental communication system written in Rust,
+exploring eBPF-based data exchange between kernel and
+userspace. Investigating syscall amortization, buffered
+TCP communication, and message throughput using
+controlled Linux benchmarks.
 
-`python` `APIs` `ML`
+`Rust` `eBPF` `Linux` `IPC` `Aya`
+
+---
+
+## How I Met Your Password {#himyp}
+
+A locally hosted security toolkit integrating the Have I
+Been Pwned API, OSINT enumeration and TCP port scanning
+through a Flask backend, without persistent cloud storage.
+
+`Python` `Flask` `JavaScript` `OSINT`
