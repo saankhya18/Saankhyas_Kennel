@@ -689,41 +689,47 @@ body.route-page #route-shell {
     <!-- Projects -->
     <div class="sec-label">projects</div>
     <div class="proj-list">
+
       <div class="proj-item">
         <div class="proj-top">
           <span class="pname">Mocker</span>
-          <span class="plang">C / Go</span>
+          <span class="plang">C++ / RISC-V</span>
         </div>
-        <div class="pdesc">Container runtime built from scratch featuring namespace isolation, cgroups, process containment, and low-level Linux systems programming. Grew out of Potato CPU, a custom x86-style emulator implementing registers, memory management, and a fetch-decode-execute pipeline.</div>
+        <div class="pdesc">An RV32I emulator and experimental kernel with a two pass assembler, multi hart execution, U/M privilege modes, CSRs, trap handling, timer interrupts, protected address spaces, round robin scheduling, and message queue IPC.</div>
       </div>
+
       <div class="proj-item">
         <div class="proj-top">
           <span class="pname">RadFS</span>
-          <span class="plang">AIEP</span>
+          <span class="plang">Go / FUSE / AIEP</span>
         </div>
-        <div class="pdesc">Userspace filesystem built with FUSE featuring adaptive radix tree indexing, efficient path resolution, and prefix compression for reduced memory overhead.</div>
+        <div class="pdesc">A FUSE-based userspace filesystem developed under AIEP. Implements core VFS operations, metadata management, adaptive radix tree indexing, and prefix compression for memory efficient pathname resolution.</div>
       </div>
+
       <div class="proj-item">
         <div class="proj-top">
-          <span class="pname">Frame</span>
-          <span class="plang">Founding Team</span>
+          <span class="pname">Herd</span>
+          <span class="plang">Go / gRPC</span>
         </div>
-        <div class="pdesc">Node-based workflow editor for AI/media generation pipelines with orchestration, deployment automation, and cloud infrastructure tooling.</div>
+        <div class="pdesc">A distributed GPU aware job scheduler with separate client, daemon, scheduler and protocol components. Uses gRPC for inter-node communication, resource discovery and workload scheduling across heterogeneous compute nodes.</div>
       </div>
+
+      <div class="proj-item">
+        <div class="proj-top">
+          <span class="pname">Deuce</span>
+          <span class="plang">Rust / eBPF / Aya</span>
+        </div>
+        <div class="pdesc">An experimental communication system written in Rust, exploring eBPF-based data exchange between kernel and userspace. Investigating syscall amortization, buffered TCP communication, and message throughput using controlled Linux benchmarks.</div>
+      </div>
+
       <div class="proj-item">
         <div class="proj-top">
           <span class="pname">How I Met Your Password</span>
-          <span class="plang">Flask + JavaScript</span>
+          <span class="plang">Python / Flask / JavaScript</span>
         </div>
-        <div class="pdesc">Local cybersecurity dashboard integrating Have I Been Pwned, OSINT lookups, and local port scanning while keeping all data on-device without cloud storage.</div>
+        <div class="pdesc">A locally hosted security toolkit integrating the Have I Been Pwned API, OSINT enumeration and TCP port scanning through a Flask backend, without persistent cloud storage.</div>
       </div>
-      <div class="proj-item">
-        <div class="proj-top">
-          <span class="pname">Algorithm Optimization</span>
-          <span class="plang">Python</span>
-        </div>
-        <div class="pdesc">A* search and Q-learning experiments for pathfinding, heuristic optimization, and performance analysis of classical search algorithms.</div>
-      </div>
+
     </div>
 
     <!-- Open Source Contributions -->
