@@ -3,7 +3,7 @@ title: "mom, can i have a flipper zero?"
 date: "2026-11-29"
 description: "Reverse engineering the Flipper Zero's Sub-GHz stack on a rooted Samsung M12."
 collections: ["posts"]
-tags: ["hardware", "reverse engineering", "android", "embedded systems"]
+tags: ["hardware", "reverse engineering", "android"]
 ---
 
 i've wanted a flipper zero for quite a while now. unfortunately, being a college student in india isn't particularly compatible with spending that kind of money on a programmable dolphin.
