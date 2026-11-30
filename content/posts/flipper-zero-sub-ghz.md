@@ -50,8 +50,6 @@ with an ordinary fixed code transmitter, the information sent over the radio can
 
 rolling codes incorporate changing state into the authentication process. the transmitter and receiver maintain synchronization information and the receiver evaluates incoming messages against its existing state. a previously accepted transmission can therefore contain cryptographically authentic information and still fail validation because it no longer represents a fresh operation.
 
-the signal hasn't changed. the receiver has.
-
 what interested me was how this behaviour interacts with the limitations of the underlying hardware. these devices often communicate without maintaining a continuous bidirectional connection, meaning the transmitter can advance its internal state without the receiver observing the corresponding transmission. this can happen during something as ordinary as pressing a button outside the receiver's range. the implementation consequently has to account for missed transmissions without compromising its replay protection. the receiver also needs to preserve the relevant authentication state across power cycles, which makes persistent storage another consideration in the design of these devices.
 
 there's an important distinction between the temporary state maintained by the flipper's decoder while reconstructing a frame and the authentication state maintained by the actual receiving device. successfully decoding a transmission doesn't establish that the receiver will accept it, regardless of how accurately the physical signal was reproduced. the padlock in the flipper's interface is a firmware restriction, while the actual security mechanism exists independently of it.
