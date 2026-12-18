@@ -14,15 +14,15 @@ What I did have was a really old Samsung M12, root access and the need to put of
 
 Underneath the cute dolphin and a relatively simple interface was an embedded system dealing with radio communication, hardware abstraction, protocol decoding, signal timing and a fair amount of cryptography. The firmware is [open source](https://github.com/flipperdevices/flipperzero-firmware), so I could actually go through the implementation and figure out what's happening under the hood.
 
-Covering the entirety of it would probably warrant a huge series of blog posts, so for now we'll stick to the Sub GHz implementation.
+Covering the entirety of it would probably warrant a huge series of blog posts, so for now we'll stick to the Sub GHz implementation. Think of devices like car keys, garage door remotes, wireless doorbells and weather stations. When you press a wireless doorbell, for instance, it sends a short radio message to the receiver inside your house, which then rings the bell. A lot of these devices communicate using frequencies below 1 GHz (hence the name Sub GHz), and the Flipper is capable of receiving and interpreting signals from many of them.
 
 For certain protocols, the Flipper is able to receive and decode a signal but displays a little padlock instead of letting you save it. I wanted to understand what was going on here and, in the process, see how much of the underlying implementation I could get running on my Samsung.
 
 ## The hardware
 
-I started with the schematics and mainly looked into two chips, the STM32WB55 and the CC1101.
+I started with the [schematics](https://docs.flipper.net/zero/development/hardware/schematic/) and mainly looked into two chips, the STM32WB55 and the CC1101.
 
-The CC1101 is a programmable Sub GHz radio transceiver, with much of the actual radio processing happening within the chip itself. The STM32 communicates with it over SPI, configuring things like the operating frequency, modulation scheme, channel bandwidth and data rate.
+The CC1101 is a Sub GHz radio transceiver (a chip that can both transmit and receive radio signals), with much of the radio processing happening within the chip itself. The STM32 communicates with it over SPI, a serial interface through which it can read and write the radio's configuration registers. These registers control things like the operating frequency, modulation scheme, channel bandwidth and data rate.
 
 Something worth understanding here is the difference between the carrier frequency and the information we're actually transmitting. A carrier operating at 433 MHz, for instance, doesn't mean we're transmitting data at 433 Mbps. Information is encoded by varying some property of that carrier.
 
@@ -39,7 +39,7 @@ The rough idea is something like this:
 
 ![A simplified view of the Sub GHz receive path](./1.png)
 
-This makes the CC1101 rather useful for dealing with protocols that have their own peculiar pulse timings and frame structures.
+This makes the CC1101 rather useful for dealing with protocols that have their own rules for pulse timings and how the transmitted data is organised.
 
 Another thing I hadn't given much thought to was the circuitry between the antenna and the CC1101. At radio frequencies, simply connecting an antenna to a chip isn't necessarily sufficient. Differences in impedance can cause some of the energy to be reflected rather than transferred, which is why there's a network of components between the transceiver and the antenna.
 
@@ -77,7 +77,7 @@ Consider a hypothetical protocol where a short HIGH pulse represents a `0` and a
 
 Given the timing rules of our hypothetical protocol (100 µs for a 0, 200 µs for a 1), we could interpret this sequence as `0101`.
 
-Actual protocols are considerably more complicated. The decoder might also have to look for a preamble, identify the beginning of a frame, tolerate small deviations in pulse timings, check the expected number of bits and validate the decoded data.
+Actual protocols are considerably more complicated. We're usually trying to reconstruct a frame, which is a structured message containing the information sent by the transmitter. A protocol might also use a preamble, a recognisable pattern of pulses that helps the receiver identify the start of a transmission. The decoder has to account for these things, tolerate small variations in pulse timings and check whether the reconstructed message is valid.
 
 This is where maintaining a state machine becomes useful. Each time the decoder receives a pulse, it can use its current state and the characteristics of that pulse to determine what it expects next. An unexpected pulse could cause the decoder to discard the partially reconstructed frame and start looking for another one.
 
@@ -124,9 +124,9 @@ Suppose we have a remote that sends the same command every single time a button 
 
 The obvious problem here is that if the receiver continues to accept the same message, an old transmission is indistinguishable from a fresh one.
 
-An interesting observation here is that encryption alone wouldn't solve this problem. Even if our transmitted message was encrypted, the receiver could still interpret a repeated ciphertext as a valid command.
+An interesting observation here is that encryption alone wouldn't solve this problem. Even if our transmitted message was encrypted, the receiver could still interpret that same encrypted message as a valid command when it receives it again.
 
-Rolling code systems introduce changing state into the protocol. In classical KeeLoq systems, for instance, a synchronisation counter is maintained by the transmitter and incorporated into the protected portion of the message. The receiver retains the last accepted synchronisation value. [Microchip's application note](https://ww1.microchip.com/downloads/en/AppNotes/00001683A.pdf) covers this in more detail.
+A rough way to think of rolling codes is that the remote uses a different code each time you press a button, and the receiver keeps track of the last valid one. In classical KeeLoq systems, for instance, the transmitter maintains a synchronisation counter which advances as the remote is used. The counter is included in the protected part of the message. The receiver retains the last accepted synchronisation value. [Microchip's application note](https://ww1.microchip.com/downloads/en/AppNotes/00001683A.pdf) covers this in more detail.
 
 A simplified way of visualising the state on either end would be:
 
