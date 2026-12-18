@@ -43,26 +43,37 @@ function parseFrontMatter(source) {
   return fields;
 }
 
-// Render inline markdown: bold, italic, inline code, links — in the right order
+// Recognize links and code spans before formatting ordinary text.
 function renderInline(text) {
-  // Split on backtick spans first to avoid escaping inside code
-  const parts = text.split(/(`[^`]+`)/g);
-  return parts.map((part, i) => {
-    if (i % 2 === 1) {
-      // code span — escape then wrap, don't apply other transforms
-      const inner = part.slice(1, -1);
-      return '<code>' + escapeHtml(inner) + '</code>';
+  const formatText = (value) => escapeHtml(value)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+  const tokens = /\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`/g;
+  let html = '';
+  let cursor = 0;
+
+  for (const match of text.matchAll(tokens)) {
+    html += formatText(text.slice(cursor, match.index));
+
+    if (match[3] !== undefined) {
+      html += '<code>' + escapeHtml(match[3]) + '</code>';
+    } else {
+      const label = renderInline(match[1]);
+      const href = match[2];
+      const scheme = /^[a-z][a-z0-9+.-]*:/i.test(href);
+      if (scheme && !/^(https?:|mailto:)/i.test(href)) {
+        html += label;
+      } else {
+        html += '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener">' +
+          label + '</a>';
+      }
     }
-    // Regular text — escape then apply inline formatting
-    let s = escapeHtml(part);
-    // bold
-    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    // italic
-    s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-    // links
-    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-    return s;
-  }).join('');
+
+    cursor = match.index + match[0].length;
+  }
+
+  return html + formatText(text.slice(cursor));
 }
 
 /**

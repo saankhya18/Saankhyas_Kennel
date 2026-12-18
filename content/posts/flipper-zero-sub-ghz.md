@@ -1,7 +1,7 @@
 ---
 title: "Mom, can i have a flipper zero?"
 date: "2026-11-29"
-description: "Exploring the Flipper Zero's Sub-GHz stack on a rooted Samsung M12."
+description: "Exploring the Flipper Zero's Sub GHz stack on a rooted Samsung M12."
 collections: ["posts"]
 tags: ["hardware", "reverse engineering", "android"]
 ---
@@ -14,7 +14,7 @@ What I did have was a really old Samsung M12, root access and the need to put of
 
 Underneath the cute dolphin and a relatively simple interface was an embedded system dealing with radio communication, hardware abstraction, protocol decoding, signal timing and a fair amount of cryptography. The firmware is [open source](https://github.com/flipperdevices/flipperzero-firmware), so I could actually go through the implementation and figure out what's happening under the hood.
 
-Covering the entirety of it would probably warrant a huge series of blog posts, so for now we'll stick to the Sub-GHz implementation.
+Covering the entirety of it would probably warrant a huge series of blog posts, so for now we'll stick to the Sub GHz implementation.
 
 For certain protocols, the Flipper is able to receive and decode a signal but displays a little padlock instead of letting you save it. I wanted to understand what was going on here and, in the process, see how much of the underlying implementation I could get running on my Samsung.
 
@@ -22,14 +22,14 @@ For certain protocols, the Flipper is able to receive and decode a signal but di
 
 I started with the schematics and mainly looked into two chips, the STM32WB55 and the CC1101.
 
-The CC1101 is a programmable Sub-GHz radio transceiver, with much of the actual radio processing happening within the chip itself. The STM32 communicates with it over SPI, configuring things like the operating frequency, modulation scheme, channel bandwidth and data rate.
+The CC1101 is a programmable Sub GHz radio transceiver, with much of the actual radio processing happening within the chip itself. The STM32 communicates with it over SPI, configuring things like the operating frequency, modulation scheme, channel bandwidth and data rate.
 
 Something worth understanding here is the difference between the carrier frequency and the information we're actually transmitting. A carrier operating at 433 MHz, for instance, doesn't mean we're transmitting data at 433 Mbps. Information is encoded by varying some property of that carrier.
 
 Two fairly common modulation schemes are:
 
-- **OOK (On-Off Keying):** Information is represented by switching the carrier on and off.
-- **FSK (Frequency Shift Keying):** Information is represented by switching between different frequencies.
+* **OOK (On Off Keying):** Information is represented by switching the carrier on and off.
+* **FSK (Frequency Shift Keying):** Information is represented by switching between different frequencies.
 
 The receiver needs to perform the inverse operation (demodulation) to recover the information from the incoming radio signal.
 
@@ -37,7 +37,7 @@ I ended up spending quite a lot of time with the [CC1101 datasheet](https://www.
 
 The rough idea is something like this:
 
-![A simplified view of the Sub-GHz receive path](./1.png)
+![A simplified view of the Sub GHz receive path](./1.png)
 
 This makes the CC1101 rather useful for dealing with protocols that have their own peculiar pulse timings and frame structures.
 
@@ -45,7 +45,7 @@ Another thing I hadn't given much thought to was the circuitry between the anten
 
 Having worked primarily with software, I'd never really had to think about any of this stuff. Quite humbling, honestly.
 
-Coming back to my Samsung, the M12 uses an Exynos 850, and some of its cellular operating frequencies happen to overlap with those used by Sub-GHz devices. I was initially quite excited about the possibility of making use of the existing radio hardware.
+Coming back to my Samsung, the M12 uses an Exynos 850, and some of its cellular operating frequencies happen to overlap with those used by Sub GHz devices. I was initially quite excited about the possibility of making use of the existing radio hardware.
 
 Unfortunately, the modem handles much of the physical layer processing itself. The application processor interacts with it through interfaces designed primarily for cellular communication, rather than having arbitrary control over its modulation, channel bandwidth or even individual signal transitions.
 
@@ -67,13 +67,13 @@ void subghz_receiver_decode(
 );
 ```
 
-The interface takes a boolean representing the signal level and an unsigned 32-bit integer describing its duration.
+The interface takes a boolean representing the signal level and an unsigned 32 bit integer describing its duration.
 
 By the time the signal gets here, the physical demodulation has already happened. All we're concerned with now is a sequence of HIGHs and LOWs and how long each of them lasted.
 
 Consider a hypothetical protocol where a short HIGH pulse represents a `0` and a longer HIGH pulse represents a `1`, with a LOW period separating successive pulses.
 
-![An illustrative example of pulse-width encoding](./2.png)
+![An illustrative example of pulse width encoding](./2.png)
 
 Given the timing rules of our hypothetical protocol (100 µs for a 0, 200 µs for a 1), we could interpret this sequence as `0101`.
 
@@ -101,8 +101,6 @@ Trying to measure these transitions purely from Android userspace would be rathe
 
 I found it amusing that my considerably more powerful Samsung was actually less suited for this job than the little STM32.
 
-For my experiments, however, I could supply the pulse durations directly and avoid the problem of real-time signal capture.
-
 ## The little padlock
 
 While going through the individual protocol implementations, I noticed the distinction between static and dynamic protocols.
@@ -118,7 +116,7 @@ SubGhzProtocolFlag_Send
 
 These are independent capabilities defined by the protocol implementation. This explained how the firmware could recognise a transmission without necessarily supporting saving or sending it.
 
-While reading through these implementations, I came across KeeLoq, a block cipher historically used in rolling-code based remote control systems.
+While reading through these implementations, I came across KeeLoq, a block cipher historically used in rolling code based remote control systems.
 
 ### Fixed codes and rolling codes
 
@@ -128,13 +126,11 @@ The obvious problem here is that if the receiver continues to accept the same me
 
 An interesting observation here is that encryption alone wouldn't solve this problem. Even if our transmitted message was encrypted, the receiver could still interpret a repeated ciphertext as a valid command.
 
-What we're missing is some notion of **freshness**.
-
-Rolling-code systems introduce changing state into the protocol. In classical KeeLoq systems, for instance, a synchronisation counter is maintained by the transmitter and incorporated into the protected portion of the message. The receiver retains the last accepted synchronisation value. [Microchip's application note](https://ww1.microchip.com/downloads/en/AppNotes/00001683A.pdf) covers this in more detail.
+Rolling code systems introduce changing state into the protocol. In classical KeeLoq systems, for instance, a synchronisation counter is maintained by the transmitter and incorporated into the protected portion of the message. The receiver retains the last accepted synchronisation value. [Microchip's application note](https://ww1.microchip.com/downloads/en/AppNotes/00001683A.pdf) covers this in more detail.
 
 A simplified way of visualising the state on either end would be:
 
-![A simplified example of rolling-code state and synchronisation](./3.png)
+![A simplified example of rolling code state and synchronisation](./3.png)
 
 The receiver can therefore reject previously accepted messages even if they contain otherwise valid cryptographic information.
 
@@ -146,13 +142,13 @@ The receiver therefore needs to accommodate a certain amount of missed transmiss
 
 There's an entire state synchronisation problem involving cryptography and persistent storage going on inside your car keys of all things!
 
-Coming back to the Flipper, successfully reconstructing a frame and having that frame accepted by its intended receiver are two very different operations. The padlock is a restriction imposed by the Flipper firmware, whereas the rolling-code validation happens independently at the receiving device.
+Coming back to the Flipper, successfully reconstructing a frame and having that frame accepted by its intended receiver are two very different operations. The padlock is a restriction imposed by the Flipper firmware, whereas the rolling code validation happens independently at the receiving device.
 
 ## Getting it to work on my Samsung
 
 I extracted some of the relevant C implementations from the firmware and started adapting them to compile under Termux.
 
-The interesting part about porting embedded firmware to a general-purpose operating system is figuring out which parts of the implementation actually depend on the underlying hardware. There was no reason for the protocol parsing or cryptographic computations themselves to depend on an STM32.
+The interesting part about porting embedded firmware to a general purpose operating system is figuring out which parts of the implementation actually depend on the underlying hardware. There was no reason for the protocol parsing or cryptographic computations themselves to depend on an STM32.
 
 I used synthetic pulse sequences and known KeeLoq test vectors to test the extracted implementation.
 

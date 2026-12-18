@@ -274,10 +274,12 @@ footer a:hover { color: var(--fg); }
 .post-body h2 { font-size: 1.1rem; margin-top: 2.5rem; }
 .post-body code {
   font-family: var(--mono);
-  font-size: 0.82em;
-  background: var(--border);
-  padding: 0.1em 0.4em;
-  border-radius: 2px;
+  font-size: .95em;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
 }
 .post-body pre {
   background: var(--border);

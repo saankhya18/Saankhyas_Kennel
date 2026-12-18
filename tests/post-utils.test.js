@@ -24,3 +24,17 @@ test('parseMarkdownPost resolves relative images against the posts directory', (
   const post = parseMarkdownPost(markdown, 'mocker-cpu-emulator');
   assert.match(post.html, /src="\/content\/posts\/image1\.png"/);
 });
+
+test('inline links support code labels and escape their destinations', () => {
+  const post = parseMarkdownPost(
+    'Read [`subghz_receiver_decode()`](https://example.org/docs?a=1&b=2) and [the docs](https://example.org).',
+    'links'
+  );
+  assert.match(post.html, /<a href="https:\/\/example\.org\/docs\?a=1&amp;b=2"[^>]*><code>subghz_receiver_decode\(\)<\/code><\/a>/);
+  assert.match(post.html, /<a href="https:\/\/example\.org"[^>]*>the docs<\/a>/);
+});
+
+test('inline code is escaped and not interpreted as markdown', () => {
+  const post = parseMarkdownPost('Run `<a> **literal**`.', 'code');
+  assert.match(post.html, /<code>&lt;a&gt; \*\*literal\*\*<\/code>/);
+});
