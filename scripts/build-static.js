@@ -35,7 +35,8 @@ function pageTemplate(scriptPrefix) {
   const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
   return html
     .replace(/src="\.\/static\/post-utils\.js"/g, 'src="' + scriptPrefix + 'static/post-utils.js"')
-    .replace(/src="\.\/static\/app\.js"/g, 'src="' + scriptPrefix + 'static/app.js"');
+    .replace(/src="\.\/static\/app\.js"/g, 'src="' + scriptPrefix + 'static/app.js"')
+    .replace(/href="\.\/static\/resume\.pdf"/g, 'href="' + scriptPrefix + 'static/resume.pdf"');
 }
 
 function writeRoutePage(routePath, scriptPrefix) {
