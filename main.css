@@ -10,9 +10,9 @@
   --fg: #111;
   --muted: #666;
   --border: #e0ddd5;
-  --accent: #c1440e;
+  --accent: #80601d;
   --link: #111;
-  --link-hover: #c1440e;
+  --link-hover: #80601d;
   --mono: 'Berkeley Mono', 'Fira Code', 'Courier New', monospace;
   --serif: 'Newsreader', Georgia, serif;
   --max: 640px;
@@ -25,9 +25,9 @@
     --fg: #e8e5df;
     --muted: #888;
     --border: #2a2925;
-    --accent: #e06235;
+    --accent: #c9a55a;
     --link: #e8e5df;
-    --link-hover: #e06235;
+    --link-hover: #c9a55a;
   }
 }
 

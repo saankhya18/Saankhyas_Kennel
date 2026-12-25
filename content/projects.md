@@ -36,7 +36,7 @@ for memory efficient pathname resolution.
 
 A distributed GPU aware job scheduler with separate client,
 daemon, scheduler and protocol components. Uses gRPC for
-inter-node communication, resource discovery and workload
+inter node communication, resource discovery and workload
 scheduling across heterogeneous compute nodes.
 
 `Go` `gRPC` `GPU` `distributed-systems`
@@ -45,20 +45,9 @@ scheduling across heterogeneous compute nodes.
 
 ## Deuce {#deuce}
 
-An experimental communication system written in Rust,
-exploring eBPF-based data exchange between kernel and
-userspace. Investigating syscall amortization, buffered
-TCP communication, and message throughput using
-controlled Linux benchmarks.
+An experimental Rust communication system exploring
+eBPF-based kernel to userspace data exchange, ring buffer
+batching, and syscall amortization through controlled
+Linux benchmarks.
 
 `Rust` `eBPF` `Linux` `IPC` `Aya`
-
----
-
-## How I Met Your Password {#himyp}
-
-A locally hosted security toolkit integrating the Have I
-Been Pwned API, OSINT enumeration and TCP port scanning
-through a Flask backend, without persistent cloud storage.
-
-`Python` `Flask` `JavaScript` `OSINT`
