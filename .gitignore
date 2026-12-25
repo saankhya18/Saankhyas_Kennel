@@ -3,3 +3,6 @@ node_modules/
 *.png
 *.jpg
 *.jpeg
+!static/artifacts/*.png
+!static/artifacts/*.jpg
+!static/artifacts/*.jpeg

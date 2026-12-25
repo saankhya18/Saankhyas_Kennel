@@ -36,6 +36,7 @@ function pageTemplate(scriptPrefix) {
   return html
     .replace(/src="\.\/static\/post-utils\.js"/g, 'src="' + scriptPrefix + 'static/post-utils.js"')
     .replace(/src="\.\/static\/app\.js"/g, 'src="' + scriptPrefix + 'static/app.js"')
+    .replace(/(src|srcset)="\.\/static\/artifacts\//g, '$1="' + scriptPrefix + 'static/artifacts/')
     .replace(/href="\.\/static\/resume\.pdf"/g, 'href="' + scriptPrefix + 'static/resume.pdf"');
 }
 

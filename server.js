@@ -92,7 +92,7 @@ function renderBlogPage(posts, selectedSlug) {
 <title>${pageTitle}</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root { --bg:#0c0c0a; --surface:#111110; --fg:#d6d0be; --muted:#7a7a68; --dim:#252520; --border:#2e2e28; --accent:#c9a55a; --accent2:#6b9e78; --glow:rgba(201,165,90,0.07); --mono:"JetBrains Mono","Fira Code",monospace; }
+:root { --bg:#0c0c0a; --surface:#111110; --fg:#d6d0be; --muted:#7a7a68; --dim:#252520; --border:#2e2e28; --accent:#c9a55a; --accent2:#6b9e78; --glow:rgba(201, 165, 90,0.07); --mono:"JetBrains Mono","Fira Code",monospace; }
 html, body { background: var(--bg); color: var(--fg); font-family: var(--mono); font-size: 18px; line-height: 1.9; min-height: 100vh; }
 #pg { width: 100%; max-width: none; padding: 5rem clamp(2rem, 7vw, 6rem) 8rem; }
 #home-shell { max-width: 900px; margin: 0 auto; }
@@ -116,7 +116,7 @@ body.route-page #pg { padding-left: clamp(1rem, 2vw, 2rem); padding-right: clamp
 .post-article .post-body h4 { font-size: 1rem; color: var(--muted); }
 .post-article .post-body li { margin-bottom: .45rem; padding-left: .2rem; }
 .post-article .post-body ul, .post-article .post-body ol { padding-left: 1.4rem; }
-.post-article .post-body blockquote { margin: 1.4rem 0; padding: .9rem 1.1rem; border-left: 3px solid var(--accent); background: rgba(201,165,90,.04); color: var(--muted); }
+.post-article .post-body blockquote { margin: 1.4rem 0; padding: .9rem 1.1rem; border-left: 3px solid var(--accent); background: rgba(201, 165, 90,.04); color: var(--muted); }
 .post-article .post-body blockquote p:last-child { margin-bottom: 0; }
 .post-article .post-body hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
 .post-article .post-body .table-wrap { overflow-x: auto; margin-bottom: 1.2rem; }
@@ -138,7 +138,7 @@ body.route-page #pg { padding-left: clamp(1rem, 2vw, 2rem); padding-right: clamp
 .post-article .post-body a:hover { text-decoration: underline; }
 .post-article .post-body strong { color: var(--fg); font-weight: 700; }
 .post-card { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; background: rgba(255,255,255,.015); margin-bottom: 1rem; transition: border-color .15s, background .15s; }
-.post-card:hover { border-color: var(--accent); background: rgba(201,165,90,0.05); }
+.post-card:hover { border-color: var(--accent); background: rgba(201, 165, 90,0.05); }
 .post-card-link { color: inherit; text-decoration: none; display: block; }
 .post-card-title { color: var(--fg); font-size: 17px; margin-bottom: .35rem; line-height: 1.45; }
 .post-card-meta { color: var(--muted); font-size: 13px; margin-bottom: .55rem; }

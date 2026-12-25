@@ -77,12 +77,11 @@
     showHomeView();
 
     if (!posts.length) {
-      feed.innerHTML = '<div class="blog-soon">Nothing here yet — but soon.</div>';
+      feed.innerHTML = '<div class="blog-soon">Nothing here yet, but soon.</div>';
       return;
     }
 
-    var html = '<div class="sh">recent posts</div>';
-    html += posts.slice(0, 3).map(function (post) {
+    var html = posts.slice(0, 3).map(function (post) {
       var tags = (post.tags || []).map(function (tag) {
         return '<span class="post-card-tag">' + escapeHtml(tag) + '</span>';
       }).join('');

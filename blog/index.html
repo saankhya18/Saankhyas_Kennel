@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Saankhya's Kennel</title>
-<meta name="description" content="CSE student at PESU ECC exploring systems engineering, distributed systems, and cybersecurity."/>
+<meta name="description" content="CSE student exploring systems, silicon and security: operating systems, computer architecture, RISC-V and open-source research."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet"/>
@@ -485,7 +485,7 @@ body.route-page #pg {
   margin: 1.4rem 0;
   padding: .9rem 1.1rem;
   border-left: 3px solid var(--accent);
-  background: rgba(201,165,90,.04);
+  background: rgba(201, 165, 90,.04);
   color: var(--muted);
 }
 
@@ -649,6 +649,22 @@ body.route-page #route-shell {
 
 #site-footer a:hover { color: var(--fg); }
 
+/* Artifacts */
+#artifacts { margin-top: 4.5rem; }
+.artifact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+}
+.artifact-row a { display: inline-flex; align-items: center; text-decoration: none; }
+.artifact-row a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.artifact-row img { display: block; object-fit: contain; }
+.artifact-row .pixel { image-rendering: pixelated; }
+.artifact-row .coke { width: 88px; height: 88px; }
+#site-footer { margin-top: 2.4rem; }
+
 /* ── Scrollbar ────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 6px; background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
@@ -660,6 +676,9 @@ body.route-page #route-shell {
   #term-body { padding: 1.2rem 1.2rem 1.4rem; }
   .kv { gap: .4rem 1.8rem; }
 }
+.artifact-row { display: flex; align-items: center; justify-content: flex-start; gap: 8px !important; }
+.artifact-row a { margin: 0 !important; padding: 0 !important; }
+.artifact-row img.coke { height: 60px !important; width: auto !important; }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"/>
 </head>
@@ -675,10 +694,10 @@ body.route-page #route-shell {
 
     <!-- Hero -->
     <div id="hero">
-      <h1>hi, i'm saankhya </h1>
+      <h1>hi, i'm saankhya</h1>
       <div class="tagline">
-        <p>CSE student at PESU ECC, Bengaluru. I like understanding how things work at a low level like how an OS isolates processes, how data is actually stored, how distributed systems stay consistent when things break.</p>
-        <p>Right now I'm exploring systems engineering, container internals and cybersecurity. Also learning Rust because apparently I enjoy pain.</p>
+        <p>I'm a computer science student at PESU ECC, Bengaluru, interested in <strong>systems, silicon and security</strong>. I like understanding what happens underneath the abstractions we use every day.</p>
+        <p>Currently exploring operating systems, computer architecture, RISC-V and low-level security. I spend most of my time building things, reading technical papers, and contributing to open source.</p>
       </div>
     </div>
 
@@ -692,19 +711,26 @@ body.route-page #route-shell {
       <div class="proj-item">
         <div class="proj-top">
           <div>
-            <div class="pname">Research</div>
+            <div class="pname">Researcher</div>
             <div class="plang">IIT Gandhinagar</div>
           </div>
           <span class="plang">Computer Architecture / FPGA / SoC</span>
         </div>
-        <div class="pdesc">Working on the integration of the SHAKTI processor with LiteX to build an embedded SoC.</div>
+        <div class="pdesc">Working on integrating the SHAKTI RISC-V processor with LiteX for an embedded SoC, with a focus on processor integration and FPGA validation.</div>
       </div>
       <div class="proj-item">
         <div class="proj-top">
           <span class="pname">XenevaOS</span>
           <span class="plang">Kernel Developer</span>
         </div>
-        <div class="pdesc">Working on kernel internals, device drivers and capability based security.</div>
+        <div class="pdesc">Contributing to kernel internals and the RISC-V port of XenevaOS, including low level systems and capability based security</div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-top">
+          <span class="pname">FOSS United</span>
+          <span class="plang">Open-source Security</span>
+        </div>
+        <div class="pdesc">Reported an IDOR vulnerability and contributed a fix that was merged upstream.</div>
       </div>
     </div>
 
@@ -733,7 +759,7 @@ body.route-page #route-shell {
           <span class="pname">Herd</span>
           <span class="plang">Go / gRPC</span>
         </div>
-        <div class="pdesc">A distributed GPU aware job scheduler with separate client, daemon, scheduler and protocol components. Uses gRPC for inter-node communication, resource discovery and workload scheduling across heterogeneous compute nodes.</div>
+        <div class="pdesc">A distributed GPU aware job scheduler with separate client, daemon, scheduler and protocol components. Uses gRPC for inter node communication, resource discovery and workload scheduling across heterogeneous compute nodes.</div>
       </div>
 
       <div class="proj-item">
@@ -741,15 +767,7 @@ body.route-page #route-shell {
           <span class="pname">Deuce</span>
           <span class="plang">Rust / eBPF / Aya</span>
         </div>
-        <div class="pdesc">An experimental communication system written in Rust, exploring eBPF-based data exchange between kernel and userspace. Investigating syscall amortization, buffered TCP communication, and message throughput using controlled Linux benchmarks.</div>
-      </div>
-
-      <div class="proj-item">
-        <div class="proj-top">
-          <span class="pname">How I Met Your Password</span>
-          <span class="plang">Python / Flask / JavaScript</span>
-        </div>
-        <div class="pdesc">A locally hosted security toolkit integrating the Have I Been Pwned API, OSINT enumeration and TCP port scanning through a Flask backend, without persistent cloud storage.</div>
+        <div class="pdesc">An experimental Rust communication system exploring eBPF-based kernel to userspace data exchange, ring buffer batching, and syscall amortization through controlled Linux benchmarks.</div>
       </div>
 
     </div>
@@ -766,6 +784,19 @@ body.route-page #route-shell {
       <a class="lnk" href="https://www.linkedin.com/in/saankhya-srikanth-251b291b7/" target="_blank" rel="noopener">linkedin</a>
       <a class="lnk" href="mailto:saankhyas18@gmail.com">email</a>
     </div>
+
+    <section id="artifacts" aria-label="Web badges">
+      <div class="artifact-row">
+        <a href="https://ring.seggs.lol/" title="Threadlocked webring"><img class="pixel" src="../static/artifacts/threadlocked.png" width="88" height="31" alt="Threadlocked" loading="lazy" decoding="async"/></a>
+        <a href="https://galowicz.de/buttons/" title="Neovim badge by Jacek Galowicz, CC BY 4.0, still frame"><img class="pixel" src="../static/artifacts/neovim.png" width="88" height="31" alt="Neovim" loading="lazy" decoding="async"/></a>
+        <a href="https://emoji.gg/emoji/872319-sodacansdietcokecan" title="Diet Coke">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="../static/artifacts/diet-coke-still.png"/>
+            <img class="coke" src="../static/artifacts/diet-coke-still.png" width="32" height="auto" alt="Diet Coke can" loading="lazy" decoding="async"/>
+          </picture>
+        </a>
+      </div>
+    </section>
 
     <!-- Footer -->
     <div id="site-footer">

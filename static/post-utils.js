@@ -235,7 +235,7 @@ function renderMarkdown(body, slug) {
 
     // ── Table ─────────────────────────────────────────────────────
     if (line.includes('|')) {
-      // Peek ahead — if next line is a separator row, this is a table header
+      // Peek ahead: if next line is a separator row, this is a table header
       const nextLine = lines[i + 1] ? lines[i + 1].replace(/\r$/, '') : '';
       if (/^\|?[\s\-:]+\|/.test(nextLine)) {
         flushPara();
@@ -270,7 +270,7 @@ function renderMarkdown(body, slug) {
   flushPara();
   flushList();
   flushBlockquote();
-  if (inFence) flushFence(); // unclosed fence — emit anyway
+  if (inFence) flushFence(); // unclosed fence: emit anyway
 
   return html;
 }

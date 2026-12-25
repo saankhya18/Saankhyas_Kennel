@@ -1,7 +1,7 @@
 ---
 title: "Building Mocker: The CPU Emulator That Bullied Me"
 date: 2025-07-05
-description: "Notes on building a CPU emulator from scratch in C++ — registers, pipelines and the weird gaps in my understanding."
+description: "Notes on building a CPU emulator from scratch in C++: registers, pipelines and the weird gaps in my understanding."
 collections: ["posts"]
 tags: ["systems", "C++", "emulation"]
 ---
@@ -115,7 +115,7 @@ Here's the round trip:
 
 ![ecall round-trip diagram](image2.png)
 
-Once that existed, syscalls were basically free — `PRINT_INT`, `EXIT`, `YIELD`, `SEND`, `RECV` are all just numbers the handler switches on.
+Once that existed, syscalls were basically free. `PRINT_INT`, `EXIT`, `YIELD`, `SEND`, `RECV` are all just numbers the handler switches on.
 
 Phase 5: The kernel needed the power to be rude
 
@@ -157,7 +157,7 @@ void handleSend(Hart& sender) {
 
  Scheduler skips you every round like you don't exist, right up until someone actually sends you something, at which point you snap back to RUNNING like you weren't just ghosted for 40 scheduler cycles
 
-This took about 3–4 months on and off. Every problem I hit turned out to be an operating systems problem with a solution that had already existed for decades. None of it really made sense until I built the wrong version first.
+This took about 3 to 4 months on and off. Every problem I hit turned out to be an operating systems problem with a solution that had already existed for decades. None of it really made sense until I built the wrong version first.
 
 I started out writing an emulator. Somewhere along the way it picked up a scheduler, privilege levels, traps, IPC and memory protection. At this point I'm just waiting to find out what else I've accidentally signed myself up for. The repo's still alive so I guess I'll find out eventually 0-0 
 
