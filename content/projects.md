@@ -25,7 +25,7 @@ round robin scheduling, and message queue IPC.
 
 A FUSE-based userspace filesystem developed under AIEP.
 Implements core VFS operations, metadata management,
-adaptive radix tree indexing, and prefix compression
+adaptive radix tree indexing and prefix compression
 for memory efficient pathname resolution.
 
 `Go` `FUSE` `VFS` `ART`
